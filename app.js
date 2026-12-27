@@ -769,6 +769,30 @@
     });
   }
 
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = DATA.siteConfig.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`Copied ${email} to clipboard!`);
+      } catch {
+        showToast(email);
+      }
+    });
+  }
+
   resizeCanvas();
   updateScrollState();
   window.addEventListener("scroll", updateScrollState, { passive: true });

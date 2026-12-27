@@ -13,10 +13,41 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://possi-gee.github.io/portfolio/" />
   <meta property="og:title" content="PossiGeeTech Solutions — Portfolio" />
   <meta property="og:description" content="Building Digital Experiences. Creating Solutions. Shaping the Future." />
-  <meta property="og:image" content="./ezgif-frame-001.jpg" />
+  <meta property="og:image" content="https://possi-gee.github.io/portfolio/ezgif-frame-001.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://possi-gee.github.io/portfolio/" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Michael Ofori",
+      "alternateName": "PossiGee",
+      "url": "https://possi-gee.github.io/portfolio/",
+      "email": "mailto:possigee96@gmail.com",
+      "jobTitle": "Software Developer, UI/UX Designer & Creative Technologist",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "PossiGeeTech Solutions"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Ghana Communication Technology University (GCTU)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GH"
+      },
+      "sameAs": [
+        "https://github.com/Possi-Gee",
+        "https://instagram.com/thedesignermicky",
+        "https://tiktok.com/@thedesignermicky"
+      ]
+    }
+  </script>
 
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -207,7 +238,7 @@
         </div>
 
         <div class="hero-socials">
-          <a href="https://github.com/" target="_blank" rel="noopener" class="social-pill">GitHub</a>
+          <a href="https://github.com/Possi-Gee" target="_blank" rel="noopener" class="social-pill">GitHub</a>
           <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
           <a href="https://instagram.com/thedesignermicky" target="_blank" rel="noopener"
             class="social-pill">Instagram</a>
@@ -342,6 +373,35 @@
       </div>
 
       <div id="services-grid" class="services-grid"></div>
+
+      <div class="process-strip glass-card reveal">
+        <div class="process-head">
+          <span class="eyebrow" style="margin-bottom:0.5rem;">How I Work</span>
+          <h3>From Idea to Production</h3>
+        </div>
+        <div class="process-steps">
+          <div class="process-step">
+            <span class="process-num">01</span>
+            <h4>Discovery</h4>
+            <p>Align on goals, users, and project scope.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">02</span>
+            <h4>UI/UX Prototype</h4>
+            <p>Design clear flows, wireframes, and visual systems.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">03</span>
+            <h4>Engineering</h4>
+            <p>Build responsive web, mobile, and cloud architecture.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-num">04</span>
+            <h4>Launch &amp; Support</h4>
+            <p>Deploy, test, and support post-launch growth.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- E. PROJECTS / PORTFOLIO -->
@@ -434,9 +494,12 @@
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
               </div>
-              <div>
+              <div style="flex:1;">
                 <span>Email</span>
-                <strong><a href="mailto:possigee96@gmail.com">possigee96@gmail.com</a></strong>
+                <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                  <strong><a href="mailto:possigee96@gmail.com">possigee96@gmail.com</a></strong>
+                  <button type="button" id="copy-email-btn" class="copy-chip" aria-label="Copy email address">Copy</button>
+                </div>
               </div>
             </div>
 
@@ -595,6 +658,8 @@
       </svg>
     </a>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./data.js?v=2"></script>
   <script src="./app.js?v=2"></script>
