@@ -232,6 +232,27 @@
         `;
       })
       .join("");
+
+    const marquee = document.getElementById("skills-marquee");
+    if (marquee) {
+      const allTags = DATA.skills.flatMap((s) => s.items);
+      const mid = Math.ceil(allTags.length / 2);
+      const row1Html = allTags
+        .slice(0, mid)
+        .map((t) => `<span class="marquee-pill">${t}</span>`)
+        .join("");
+      const row2Html = allTags
+        .slice(mid)
+        .map((t) => `<span class="marquee-pill">${t}</span>`)
+        .join("");
+
+      marquee.innerHTML = `
+        <div class="marquee-stack">
+          <div class="marquee-track">${row1Html}${row1Html}</div>
+          <div class="marquee-track marquee-track--ltr">${row2Html}${row2Html}</div>
+        </div>
+      `;
+    }
   }
 
   function renderServices() {
@@ -456,69 +477,45 @@
       .join("");
   }
 
-  let showAllReviews = false;
-
   function renderReviews() {
     const grid = document.getElementById("reviews-grid");
     if (!grid) return;
 
-    const visibleReviews = showAllReviews
-      ? DATA.reviews
-      : DATA.reviews.slice(0, 3);
+    grid.className = "marquee-wrap";
+    const renderCard = (rev) => {
+      const initials =
+        rev.initials ||
+        rev.name
+          .split(" ")
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
 
-    grid.innerHTML = visibleReviews
-      .map((rev) => {
-        const initials =
-          rev.initials ||
-          rev.name
-            .split(" ")
-            .slice(0, 2)
-            .map((w) => w[0])
-            .join("")
-            .toUpperCase();
-
-        return `
-          <article class="glass-card reveal in-view">
-            <div class="review-header">
-              <div class="avatar-circle">${initials}</div>
-              <div>
-                <h3 style="font-size:1rem;font-weight:700;">${rev.name}</h3>
-                <div class="review-role">${rev.role}</div>
-              </div>
+      return `
+        <article class="glass-card review-slide-card">
+          <div class="review-header">
+            <div class="avatar-circle">${initials}</div>
+            <div>
+              <h3 style="font-size:1rem;font-weight:700;">${rev.name}</h3>
+              <div class="review-role">${rev.role}</div>
             </div>
-            <p style="font-size:0.93rem;color:var(--text-secondary);">"${rev.quote}"</p>
-          </article>
-        `;
-      })
-      .join("");
+          </div>
+          <p style="font-size:0.93rem;color:var(--text-secondary);">"${rev.quote}"</p>
+        </article>
+      `;
+    };
 
-    let toggleWrap = document.getElementById("reviews-toggle-wrap");
-    if (!toggleWrap && DATA.reviews.length > 3) {
-      toggleWrap = document.createElement("div");
-      toggleWrap.id = "reviews-toggle-wrap";
-      toggleWrap.style.marginTop = "2rem";
-      toggleWrap.style.display = "flex";
-      toggleWrap.style.justifyContent = "center";
-      grid.insertAdjacentElement("afterend", toggleWrap);
-    }
+    const mid = Math.ceil(DATA.reviews.length / 2);
+    const row1Html = DATA.reviews.slice(0, mid).map(renderCard).join("");
+    const row2Html = DATA.reviews.slice(mid).map(renderCard).join("");
 
-    if (toggleWrap) {
-      if (DATA.reviews.length <= 3) {
-        toggleWrap.innerHTML = "";
-      } else {
-        toggleWrap.innerHTML = `
-          <button type="button" id="reviews-toggle-btn" class="btn btn-secondary">
-            ${showAllReviews ? "Show Less" : `View More Reviews (${DATA.reviews.length})`}
-          </button>
-        `;
-        document
-          .getElementById("reviews-toggle-btn")
-          .addEventListener("click", () => {
-            showAllReviews = !showAllReviews;
-            renderReviews();
-          });
-      }
-    }
+    grid.innerHTML = `
+      <div class="marquee-stack">
+        <div class="marquee-track marquee-track--reviews">${row1Html}${row1Html}</div>
+        <div class="marquee-track marquee-track--reviews marquee-track--ltr">${row2Html}${row2Html}</div>
+      </div>
+    `;
   }
 
   function renderFaq() {

@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     email: "possigee96@gmail.com",
     whatsappNumber: "233509349675",
     phones: ["0509349675", "0534679512"],
-    contactEndpoint: "https://formsubmit.co/ajax/possigee96@gmail.com",
+    contactEndpoint: "https://formsubmit.co/ajax/1f822a4ad5f526f64a97f55bc04f5eaa",
     socials: [
       { label: "GitHub", url: "https://github.com/Possi-Gee" },
       { label: "LinkedIn", url: "https://linkedin.com/" },
