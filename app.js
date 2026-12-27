@@ -456,11 +456,17 @@
       .join("");
   }
 
+  let showAllReviews = false;
+
   function renderReviews() {
     const grid = document.getElementById("reviews-grid");
     if (!grid) return;
 
-    grid.innerHTML = DATA.reviews
+    const visibleReviews = showAllReviews
+      ? DATA.reviews
+      : DATA.reviews.slice(0, 3);
+
+    grid.innerHTML = visibleReviews
       .map((rev) => {
         const initials =
           rev.initials ||
@@ -472,7 +478,7 @@
             .toUpperCase();
 
         return `
-          <article class="glass-card reveal">
+          <article class="glass-card reveal in-view">
             <div class="review-header">
               <div class="avatar-circle">${initials}</div>
               <div>
@@ -485,6 +491,34 @@
         `;
       })
       .join("");
+
+    let toggleWrap = document.getElementById("reviews-toggle-wrap");
+    if (!toggleWrap && DATA.reviews.length > 3) {
+      toggleWrap = document.createElement("div");
+      toggleWrap.id = "reviews-toggle-wrap";
+      toggleWrap.style.marginTop = "2rem";
+      toggleWrap.style.display = "flex";
+      toggleWrap.style.justifyContent = "center";
+      grid.insertAdjacentElement("afterend", toggleWrap);
+    }
+
+    if (toggleWrap) {
+      if (DATA.reviews.length <= 3) {
+        toggleWrap.innerHTML = "";
+      } else {
+        toggleWrap.innerHTML = `
+          <button type="button" id="reviews-toggle-btn" class="btn btn-secondary">
+            ${showAllReviews ? "Show Less" : `View More Reviews (${DATA.reviews.length})`}
+          </button>
+        `;
+        document
+          .getElementById("reviews-toggle-btn")
+          .addEventListener("click", () => {
+            showAllReviews = !showAllReviews;
+            renderReviews();
+          });
+      }
+    }
   }
 
   function renderFaq() {
