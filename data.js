@@ -7,12 +7,13 @@
 window.PORTFOLIO_DATA = {
   siteConfig: {
     brandName: "PossiGeeTech Solutions",
-    ownerName: "Micky (thedesignermicky)",
-    title: "Software Developer, UI/UX Designer & Creative Technologist",
+    ownerName: "Michael Ofori (PossiGee)",
+    title: "Information Technology | Web & Mobile Development | Digital Design",
     availability: "Available for Projects & Collaborations",
     location: "Ghana",
-    email: "hello@possigeetech.com", // Replace with your actual email address
-    whatsappNumber: "233000000000", // Replace with your WhatsApp number (international format without +)
+    email: "possigee96@gmail.com",
+    whatsappNumber: "233509349675",
+    phones: ["0509349675", "0534679512"],
     contactEndpoint: "", // Configure your Formspree / Web3Forms / backend API URL here
     socials: [
       { label: "GitHub", url: "https://github.com/" },
@@ -280,35 +281,94 @@ window.PORTFOLIO_DATA = {
         "Designed and shipped live web platforms spanning campus food delivery, waste management, barbershop queue management, and e-commerce."
     },
     {
-      type: "Academic & Certifications",
-      period: "Editable Placeholder",
-      title: "Information Technology Background & Certifications",
+      type: "Education",
+      period: "Ghana Communication Technology University (GCTU)",
+      title: "Information Technology",
       description:
-        "Update this entry with your specific degree program, institution, graduation year, and verified technical certifications."
+        "Relevant study areas include software development, database systems, computer architecture, operating systems, and information technology."
     }
   ],
 
   reviews: [
     {
-      name: "Sample Client — Brand Founder",
-      role: "E-Commerce & Retail (Sample Placeholder)",
+      initials: "JM",
+      name: "James Mensah",
+      role: "Business Owner · Website Development",
       rating: 5,
       quote:
-        "Replace this sample placeholder with a genuine client review. PossiGeeTech Solutions delivered clean visuals and a fast website that elevated our brand."
+        "PossiGee understood what I wanted and transformed my ideas into a clean, professional digital experience. The attention to detail and overall design quality really stood out."
     },
     {
-      name: "Sample Client — Operations Lead",
-      role: "Service Business (Sample Placeholder)",
+      initials: "SA",
+      name: "Sarah Agyeman",
+      role: "Entrepreneur · UI/UX Design",
       rating: 5,
       quote:
-        "Replace this sample placeholder with a verified testimonial highlighting communication, technical execution, and delivery reliability."
+        "The design process was impressive. Everything was thoughtfully arranged, easy to understand and visually appealing. I particularly appreciated the modern approach."
     },
     {
-      name: "Sample Client — Startup Team",
-      role: "Tech Venture (Sample Placeholder)",
+      initials: "DO",
+      name: "Daniel Owusu",
+      role: "Project Collaborator · Mobile Development",
       rating: 5,
       quote:
-        "Replace this sample placeholder with real feedback on UI/UX prototyping, mobile app development, or campaign creative work."
+        "Working together on a technology project showed me how important planning and creativity are. PossiGee consistently brought innovative ideas and solutions to the table."
+    },
+    {
+      initials: "EO",
+      name: "Emmanuel Osei",
+      role: "Business Operator · Digital Solutions",
+      rating: 5,
+      quote:
+        "I appreciate the effort put into understanding business needs before developing a solution. The approach combines creativity with practical thinking."
+    },
+    {
+      initials: "GA",
+      name: "Grace Asante",
+      role: "Student · Application Development",
+      rating: 5,
+      quote:
+        "The application concept was well thought out, with features that address real problems. I liked how the interface made the overall experience straightforward."
+    },
+    {
+      initials: "KB",
+      name: "Kwame Boateng",
+      role: "Small Business Owner · Graphic Design",
+      rating: 5,
+      quote:
+        "The visual direction was modern and memorable. The designs communicated the brand identity clearly and gave the business a more professional appearance."
+    },
+    {
+      initials: "MA",
+      name: "Michael Asare",
+      role: "Project Partner · Web Development",
+      rating: 5,
+      quote:
+        "PossiGee has a strong understanding of modern web technologies and user experience. His ability to turn complex ideas into structured digital products is impressive."
+    },
+    {
+      initials: "NA",
+      name: "Nana Adjei",
+      role: "Technology Enthusiast · Software Development",
+      rating: 5,
+      quote:
+        "What stands out is the focus on solving actual problems rather than just building applications. The ideas are practical, ambitious and innovative."
+    },
+    {
+      initials: "RA",
+      name: "Rita Appiah",
+      role: "Creative Professional · Brand Design",
+      rating: 5,
+      quote:
+        "The combination of creativity, simplicity and professionalism makes the work stand out. I appreciate the effort that goes into making every design purposeful."
+    },
+    {
+      initials: "FO",
+      name: "Frederick Oppong",
+      role: "Collaborator · Technology Solutions",
+      rating: 5,
+      quote:
+        "From the initial ideas to the technical direction, the work reflects dedication and a genuine interest in building useful technology solutions."
     }
   ],
 

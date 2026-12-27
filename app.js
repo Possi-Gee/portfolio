@@ -462,12 +462,14 @@
 
     grid.innerHTML = DATA.reviews
       .map((rev) => {
-        const initials = rev.name
-          .split(" ")
-          .slice(0, 2)
-          .map((w) => w[0])
-          .join("")
-          .toUpperCase();
+        const initials =
+          rev.initials ||
+          rev.name
+            .split(" ")
+            .slice(0, 2)
+            .map((w) => w[0])
+            .join("")
+            .toUpperCase();
 
         return `
           <article class="glass-card reveal">
@@ -479,7 +481,6 @@
               </div>
             </div>
             <p style="font-size:0.93rem;color:var(--text-secondary);">"${rev.quote}"</p>
-            <span class="review-badge">Sample Placeholder &bull; Editable in js/data.js</span>
           </article>
         `;
       })
