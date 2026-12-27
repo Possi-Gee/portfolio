@@ -588,29 +588,47 @@
         return;
       }
 
+      const mailtoHref = `mailto:${DATA.siteConfig.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+
+      if (window.location.protocol === "file:") {
+        statusBox.className = "form-status error";
+        statusBox.innerHTML = `Form endpoint requires HTTPS (your live GitHub Pages site). <a href="${mailtoHref}" style="color:var(--gold);text-decoration:underline;">Send via Email App instead &rarr;</a>`;
+        return;
+      }
+
       submitBtn.disabled = true;
       const originalText = submitBtn.textContent;
       submitBtn.textContent = "Sending...";
 
       try {
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("email", email);
+        formData.append("_subject", subject);
+        formData.append("subject", subject);
+        formData.append("message", message);
+
         const res = await fetch(endpoint, {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Accept: "application/json"
           },
-          body: JSON.stringify({ name, email, subject, message })
+          body: formData
         });
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
 
         statusBox.className = "form-status success";
         statusBox.textContent = "Thank you! Your message has been sent successfully.";
         form.reset();
       } catch (err) {
         statusBox.className = "form-status error";
-        statusBox.textContent =
-          "Unable to send right now. Please try again or reach out directly via WhatsApp.";
+        statusBox.innerHTML = `Unable to send via web form right now. <a href="${mailtoHref}" style="color:var(--gold);text-decoration:underline;">Send via Email App &rarr;</a> or chat on WhatsApp.`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;

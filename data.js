@@ -18,8 +18,8 @@ window.PORTFOLIO_DATA = {
     socials: [
       { label: "GitHub", url: "https://github.com/Possi-Gee" },
       { label: "LinkedIn", url: "https://linkedin.com/" },
-      { label: "Instagram", url: "https://instagram.com/thedesignermicky" },
-      { label: "TikTok", url: "https://tiktok.com/@thedesignermicky" }
+      { label: "Instagram", url: "https://instagram.com/possi_gee_23" },
+      { label: "TikTok", url: "https://tiktok.com/@possi_gee_23" }
     ],
     stats: [
       { value: 100, suffix: "+", label: "Satisfied Clients" },
