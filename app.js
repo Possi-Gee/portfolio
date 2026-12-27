@@ -24,7 +24,6 @@
   const preloaderFill = document.getElementById("preloader-fill");
 
   const frames = new Array(FRAME_COUNT);
-  const bitmaps = new Array(FRAME_COUNT);
   let loadedCount = 0;
   let targetFrame = 0;
   let currentFrame = 0;
@@ -64,7 +63,7 @@
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     cachedVW = window.innerWidth;
     cachedVH = window.innerHeight;
     canvas.width = Math.round(cachedVW * dpr);
@@ -75,8 +74,6 @@
   }
 
   function getDrawable(index) {
-    const bmp = bitmaps[index];
-    if (bmp) return bmp;
     const img = frames[index];
     if (img && img.complete && img.naturalWidth > 0) return img;
     return null;
@@ -163,36 +160,37 @@
     requestAnimationFrame(tick);
   }
 
-  for (let i = 0; i < FRAME_COUNT; i++) {
+  // Load frames in small concurrent batches to avoid browser memory/GPU spikes
+  let nextToLoad = 0;
+  const CONCURRENCY = 6;
+
+  function loadNextFrame() {
+    if (nextToLoad >= FRAME_COUNT) return;
+    const i = nextToLoad++;
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
       loadedCount++;
-      if (typeof createImageBitmap === "function") {
-        createImageBitmap(img)
-          .then((bmp) => {
-            bitmaps[i] = bmp;
-            if (i === 0) {
-              lastDrawnKey = "";
-              renderFrame(currentFrame, false);
-            }
-          })
-          .catch(() => {});
-      }
       if (preloaderFill && !preloaderClosed) {
-        preloaderFill.style.width = `${Math.min(100, Math.round((loadedCount / 16) * 100))}%`;
+        preloaderFill.style.width = `${Math.min(100, Math.round((loadedCount / 12) * 100))}%`;
       }
       if (i === 0) {
         lastDrawnKey = "";
         renderFrame(currentFrame, false);
         closePreloader();
       }
+      loadNextFrame();
     };
     img.onerror = () => {
       if (i === 0) closePreloader();
+      loadNextFrame();
     };
     img.src = frameSrc(i);
     frames[i] = img;
+  }
+
+  for (let c = 0; c < CONCURRENCY; c++) {
+    loadNextFrame();
   }
 
   setTimeout(closePreloader, 1500);
