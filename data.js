@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     contactEndpoint: "https://formsubmit.co/ajax/1f822a4ad5f526f64a97f55bc04f5eaa",
     socials: [
       { label: "GitHub", url: "https://github.com/Possi-Gee" },
-      { label: "LinkedIn", url: "https://linkedin.com/" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/ofori-michael-74bb773b4/" },
       { label: "Instagram", url: "https://instagram.com/possi_gee_23" },
       { label: "TikTok", url: "https://tiktok.com/@possi_gee_23" }
     ],
